@@ -16,4 +16,8 @@ void triad(at::Tensor a, at::Tensor b, at::Tensor c, double s) {
   TORCH_CHECK(e == cudaSuccess, cudaGetErrorString(e));
 }
 at::Tensor attn_fwd(at::Tensor, at::Tensor, at::Tensor, long, c10::optional<at::Tensor>, c10::optional<at::Tensor>, c10::optional<at::Tensor>);
-PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) { m.def("triad", &triad); m.def("attn_fwd", &attn_fwd); }
+std::vector<at::Tensor> attn_fwd_stats(at::Tensor, at::Tensor, at::Tensor, long, c10::optional<at::Tensor>, c10::optional<at::Tensor>, c10::optional<at::Tensor>);
+std::vector<at::Tensor> attn_bwd(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, long, c10::optional<at::Tensor>, c10::optional<at::Tensor>, c10::optional<at::Tensor>);
+at::Tensor attn_kv(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, long, long);
+at::Tensor attn_kv2(at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor, long, long, long);
+PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) { m.def("triad", &triad); m.def("attn_fwd", &attn_fwd); m.def("attn_fwd_stats", &attn_fwd_stats); m.def("attn_bwd", &attn_bwd); m.def("attn_kv", &attn_kv); m.def("attn_kv2", &attn_kv2); }
