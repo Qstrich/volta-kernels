@@ -5,7 +5,7 @@ OUT = os.environ.get("OUT", ".")
 BALLAST = None
 
 def hold_ballast(gib=1.5):
-    """Hold >1 GB so a peer scheduler's free-memory check skips this GPU."""
+    """Hold >1 GB so the campl scheduler's free-memory check skips this GPU."""
     global BALLAST
     BALLAST = torch.empty(int(gib * 2**30), dtype=torch.uint8, device="cuda")
     torch.cuda.synchronize()
